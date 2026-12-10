@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Player</title>
+<style>html,body{margin:0;height:100%;background:#000}#p{width:100%;height:100%}</style>
+</head>
+<body>
+<div id="p"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('p', {
+        videoId: 'HI6gMkfRjE0',
+        playerVars: { autoplay: 1, loop: 1, playlist: 'HI6gMkfRjE0', origin: location.origin },
+        events: { onReady: e => { e.target.setVolume(30); e.target.playVideo(); } }
+    });
+}
+// commands from the loading screen buttons
+window.addEventListener('message', e => {
+    let d;
+    try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (d && d.event === 'command' && player && typeof player[d.func] === 'function') {
+        player[d.func](...(d.args || []));
+    }
+});
+</script>
+</body>
+</html>
